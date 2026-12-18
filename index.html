@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10283e">
+<title>AlertSphere | Emergency & Flood Safety</title>
+<meta name="description" content="AlertSphere - Emergency awareness, flood preparedness, weather information and community safety for Nepal.">
+
+<style>
+:root{
+ --navy:#10283e;--blue:#176d89;--cyan:#eaf6f8;
+ --orange:#ffb45e;--red:#d94b48;--green:#21835d;
+ --bg:#f4f7fa;--white:#fff;--ink:#203647;
+ --muted:#71818d;--line:#e4ebef;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+button,input,select,textarea{font:inherit}
+button,a{cursor:pointer}
+a{text-decoration:none}
+header{
+ background:var(--navy);color:white;padding:14px 5%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:20;
+ box-shadow:0 3px 15px #10283e25
+}
+.brand{font-size:24px;font-weight:900;letter-spacing:-1px}
+.brand span{color:var(--orange)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:#eaf3f7;font-size:13px;font-weight:bold}
+nav a:hover{color:var(--orange)}
+.nav-actions{display:flex;gap:8px}
+.btn{
+ border:0;border-radius:9px;padding:11px 17px;
+ font-weight:bold;font-size:13px;display:inline-block;
+ text-align:center;transition:.2s
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(.96)}
+.orange{background:var(--orange);color:#263746}
+.dark{background:var(--navy);color:white}
+.outline{border:1px solid #d5e1e8;background:white;color:var(--navy)}
+.blue{background:var(--blue);color:white}
+.red{background:var(--red);color:white}
+.notice{
+ background:#fff2dc;color:#704b20;text-align:center;
+ padding:9px 12px;font-size:12px;font-weight:bold
+}
+.container{width:min(1160px,90%);margin:auto}
+.hero{
+ background:linear-gradient(120deg,#10283e,#176d89);
+ color:white;padding:75px 0 65px;overflow:hidden
+}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;
+ align-items:center;gap:35px}
+.eyebrow{color:var(--orange);font-size:12px;
+ letter-spacing:2px;font-weight:900}
+.hero h1{font-size:clamp(37px,6vw,65px);
+ line-height:1.08;margin:17px 0}
+.hero h1 span{color:var(--orange)}
+.hero p{color:#dceaf0;max-width:580px;font-size:16px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.hero-art{
+ background:#ffffff12;border:1px solid #ffffff35;
+ border-radius:24px;padding:30px;text-align:center
+}
+.hero-art .globe{font-size:95px}
+.hero-art h2{font-size:24px}
+.hero-art p{font-size:13px}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:13px;margin-top:-25px;position:relative
+}
+.stat{
+ background:white;border:1px solid var(--line);
+ border-radius:13px;padding:18px;text-align:center;
+ box-shadow:0 5px 20px #10283e0a
+}
+.stat strong{display:block;font-size:25px;color:var(--blue)}
+.stat small{color:var(--muted);font-size:12px}
+section{padding:62px 0;scroll-margin-top:85px}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:31px;color:var(--navy);margin:0}
+.section-title p{color:var(--muted);margin:8px 0}
+.eyebrow-dark{color:var(--blue);font-size:11px;
+ font-weight:bold;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{
+ background:white;border:1px solid var(--line);
+ border-radius:15px;padding:22px;
+ box-shadow:0 5px 20px #10283e08
+}
+.card h3{color:var(--navy);margin:9px 0 6px}
+.card p{color:var(--muted);font-size:14px;margin:5px 0}
+.icon{font-size:34px}
+.tag{
+ display:inline-block;padding:4px 9px;border-radius:30px;
+ font-size:10px;font-weight:bold;background:#eaf4f8;color:var(--blue)
+}
+.tag.high{background:#ffebea;color:#b43e39}
+.tag.medium{background:#fff2dc;color:#916020}
+.tag.info{background:#e8f6ee;color:#24734e}
+.alert-tools{
+ display:flex;gap:10px;flex-wrap:wrap;
+ justify-content:space-between;margin-bottom:18px
+}
+.search{flex:1;min-width:180px}
+input,select,textarea{
+ width:100%;padding:12px;border:1px solid #d9e3e9;
+ border-radius:8px;background:white;color:var(--ink)
+}
+textarea{min-height:100px;resize:vertical}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filter{
+ border:1px solid #d5e0e7;background:white;
+ padding:9px 14px;border-radius:30px;color:var(--navy);
+ font-size:12px;font-weight:bold
+}
+.filter.active{background:var(--navy);color:white}
+.alert-card{border-left:4px solid var(--orange)}
+.alert-card.high-border{border-left-color:var(--red)}
+.alert-card h3{margin-top:12px}
+.alert-meta{font-size:11px;color:var(--muted);margin-top:12px}
+.empty{grid-column:1/-1;text-align:center;padding:25px;color:var(--muted)}
+.soft{background:#eaf3f6}
+.weather-box{
+ display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center
+}
+.weather-main{
+ background:linear-gradient(130deg,#12334d,#217b95);
+ color:white;border-radius:17px;padding:27px
+}
+.weather-main h3{font-size:25px;margin:5px 0}
+.weather-main p{color:#d9eaf0;font-size:13px}
+.weather-icon{font-size:48px}
+.weather-note{font-size:11px;color:#d9eaf0;margin-top:12px}
+.location-box{background:white;padding:25px;border-radius:16px;
+ border:1px solid var(--line)}
+.location-box p{font-size:13px;color:var(--muted)}
+.safety-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.safety-card{border-top:4px solid var(--blue)}
+.safety-card ul{padding-left:19px;color:var(--muted);font-size:13px}
+.safety-card li{margin:9px 0}
+.tabs{display:flex;gap:8px;justify-content:center;
+ flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:10px 18px;border-radius:25px;
+ border:1px solid #d5e0e7;background:white;color:var(--navy);font-weight:bold}
+.tab.active{background:var(--navy);color:white}
+.tab-content{max-width:800px;margin:auto}
+.emergency-panel{
+ background:var(--navy);color:white;padding:32px;
+ border-radius:20px;text-align:center
+}
+.emergency-panel h2{font-size:30px;margin:0}
+.emergency-panel p{color:#d5e3e9}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);
+ gap:12px;margin-top:22px}
+.contact{
+ background:#ffffff12;border:1px solid #ffffff30;
+ padding:17px 8px;border-radius:12px;color:white
+}
+.contact strong{display:block;font-size:25px;color:var(--orange)}
+.contact small{font-size:11px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;font-weight:bold;color:var(--navy)}
+.full{grid-column:1/-1}
+.form-card{max-width:800px;margin:auto}
+.form-card form{display:grid;gap:14px}
+.form-message{padding:12px;border-radius:8px;
+ background:#e8f6ee;color:#206b48;font-size:13px;display:none}
+.report-list{display:grid;gap:12px;margin-top:18px}
+.report-item{background:white;padding:16px;border:1px solid var(--line);
+ border-radius:10px}
+.report-item p{font-size:13px;color:var(--muted);margin:5px 0}
+.checklist{max-width:700px;margin:auto}
+.check-item{
+ display:flex;align-items:center;gap:12px;padding:13px;
+ background:white;border:1px solid var(--line);
+ border-radius:9px;margin:8px 0;font-size:14px
+}
+.check-item input{width:18px;height:18px;accent-color:var(--blue)}
+.progress-bg{height:9px;background:#e0e9ee;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--green);transition:.3s}
+.resource-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.resource a{color:var(--blue);font-weight:bold;font-size:13px}
+footer{background:#091d2d;color:#dbe7ed;text-align:center;padding:35px 15px}
+footer p{font-size:12px}
+footer a{color:var(--orange)}
+#toast{
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:#10283e;color:white;padding:12px 20px;
+ border-radius:9px;z-index:50;display:none;font-size:13px;
+ max-width:90%;text-align:center
+}
+@media(max-width:800px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ .hero-grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid,.safety-grid{grid-template-columns:1fr}
+ .weather-box{grid-template-columns:1fr}
+ .contact-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:500px){
+ .container{width:92%}
+ .hero{padding:52px 0}
+ .hero-art{padding:18px}
+ section{padding:45px 0}
+ .section-title h2{font-size:25px}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .resource-grid{grid-template-columns:1fr}
+ nav{gap:11px}
+ nav a{font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="#home" class="brand" style="color:white">Alert<span>Sphere</span> 🌐</a>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#alerts">Alerts</a>
+  <a href="#weather">Weather</a>
+  <a href="#safety">Safety</a>
+  <a href="#report">Report</a>
+  <a href="#volunteer">Volunteer</a>
+  <a href="#emergency">SOS</a>
+ </nav>
+ <div class="nav-actions">
+  <button class="btn orange" id="languageBtn" onclick="toggleLanguage()">नेपाली</button>
+ </div>
+</header>
+
+<div class="notice">
+ DEMO PROTOTYPE • Sample alerts are not official live warnings.
+ Always follow verified government instructions.
+</div>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">AWARENESS • PREPAREDNESS • COMMUNITY</div>
+   <h1>When Every Second Matters,<br><span>Stay Alert.</span></h1>
+   <p>
+    AlertSphere is an emergency awareness platform concept
+    designed to help communities understand flood risks,
+    prepare for disasters and find important emergency information.
+   </p>
+   <div class="hero-buttons">
+    <a class="btn orange" href="#alerts">Explore Alerts →</a>
+    <a class="btn outline" href="#report">Report an Incident</a>
+   </div>
+  </div>
+  <div class="hero-art">
+   <div class="globe">🌍</div>
+   <h2>One Community. One Safer Future.</h2>
+   <p>Information • Preparedness • Support</p>
+  </div>
+ </div>
+</section>
+
+<div class="container stats">
+ <div class="stat"><strong>24/7</strong><small>Preparedness awareness</small></div>
+ <div class="stat"><strong>4</strong><small>Emergency contact categories</small></div>
+ <div class="stat"><strong>3</strong><small>Safety stages</small></div>
+ <div class="stat"><strong>1</strong><small>Community safety mission</small></div>
+</div>
+
+<section id="alerts">
+ <div class="container">
+  <div class="section-title">
+   <div class="eyebrow-dark">STAY INFORMED</div>
+   <h2>Emergency Alert Centre</h2>
+   <p>Explore sample alerts and filter them by disaster type.</p>
+  </div>
+
+  <div class="alert-tools">
+   <input class="search" id="alertSearch" placeholder="Search alert or location..." oninput="renderAlerts()">
+   <div class="filters">
+    <button class="filter active" data-filter="all" onclick="setFilter('all',this)">All</button>
+    <button class="filter" data-filter="flood" onclick="setFilter('flood',this)">Flood</button>
+    <button class="filter" data-filter="weather" onclick="setFilter('weather',this)">Weather</button>
+    <button class="filter" data-filter="other" onclick="setFilter('other',this)">Other</button>
+   </div>
+  </div>
+  <div class="grid" id="alertList"></div>
+  <p style="text-align:center;color:var(--muted);font-size:11px;margin-top:16px">
+   These are illustrative sample entries, not current reports or forecasts.
+  </p>
+ </div>
+</section>
+
+<section id="weather" class="soft">
+ <div class="container">
+  <div class="section-title">
+   <div class="eyebrow-dark">WEATHER INFORMATION</div>
+   <h2>Local Weather Check</h2>
+   <p>Request weather observations for your current location.</p>
+  </div>
+  <div class="weather-box">
+   <div class="weather-main">
+    <div class="weather-icon" id="weatherIcon">🌤️</div>
+    <div id="weatherStatus">Weather not loaded</div>
+    <h3 id="temperature">--°C</h3>
+    <p id="weatherDetails">Select the button to request current weather.</p>
+    <div class="weather-note">Weather observations do not confirm flood safety or predict flooding.</div>
+   </div>
+   <div class="location-box">
+    <h3>📍 Your Location</h3>
+    <p id="locationText">Location has not been requested.</p>
+    <button class="btn blue" onclick="getLocation()">Detect My Location</button>
+    <p id="locationStatus" style="margin-top:12px">Location access requires your permission.</p>
+    <a class="btn outline" id="mapLink" href="https://www.openstreetmap.org/" target="_blank" rel="noopener" style="margin-top:10px">Open Map</a>
+    <p style="font-size:11px">Your location is used only in this page session for the weather request. It is not sent with reports automatically.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="safety">
+ <div class="container">
+  <div class="section-title">
+   <div class="eyebrow-dark">BE READY</div>
+   <h2>Disaster Safety Guide</h2>
+   <p>Choose a stage to read simple safety guidance.</p>
+  </div>
+  <div class="tabs">
+   <button class="tab active" onclick="showSafety('before',this)">Before a Flood</button>
+   <button class="tab" onclick="showSafety('during',this)">During a Flood</button>
+   <button class="tab" onclick="showSafety('after',this)">After a Flood</button>
+  </div>
+  <div class="card tab-content" id="safetyContent"></div>
+ </div>
+</section>
+
+<section id="emergency">
+ <div class="container">
+  <div class="emergency-panel">
+   <div style="font-size:42px">🆘</div>
+   <h2>Emergency Help in Nepal</h2>
+   <p>For a genuine emergency, contact the appropriate local emergency service.</p>
+   <div class="contact-grid">
+    <a class="contact" href="tel:100"><strong>100</strong><small>Police</small></a>
+    <a class="contact" href="tel:101"><strong>101</strong><small>Fire Brigade</small></a>
+    <a class="contact" href="tel:102"><strong>102</strong><small>Ambulance</small></a>
+    <a class="contact" href="tel:103"><strong>103</strong><small>Traffic Police</small></a>
+   </div>
+   <p style="font-size:11px;margin-top:20px">
+    Contact numbers are for Nepal. Confirm local service availability.
+   </p>
+  </div>
+ </div>
+</section>
+
+<section id="report" class="soft">
+ <div class="container">
+  <div class="section-title">
+   <div class="eyebrow-dark">COMMUNITY REPORTING</div>
+   <h2>Report an Emergency</h2>
+   <p>Submit a demonstration report to test the form.</p>
+  </div>
+  <div class="card form-card">
+   <form id="reportForm">
+    <div class="form-grid">
+     <div class="field">
+      <label>Your Name</label>
+      <input id="reportName" required maxlength="60" placeholder="Enter your name">
+     </div>
+     <div class="field">
+      <label>Incident Type</label>
+      <select id="reportType" required>
+       <option value="">Choose type</option>
+       <option>Flood</option><option>Heavy Rain</option>
+       <option>Landslide</option><option>Storm</option>
+       <option>Road Blockage</option><option>Other</option>
+      </select>
+     </div>
+     <div class="field">
+      <label>Province / District / Location</label>
+      <input id="reportLocation" required maxlength="100" placeholder="Example: Bagmati, Kathmandu">
+     </div>
+     <div class="field">
+      <label>Severity (your observation)</label>
+      <select id="reportSeverity">
+       <option>Information</option><option>Moderate</option><option>Serious</option>
+      </select>
+     </div>
+     <div class="field full">
+      <label>Describe what you observed</label>
+      <textarea id="reportDetails" required maxlength="500" placeholder="Describe the situation. Do not include private personal information."></textarea>
+     </div>
+    </div>
+    <button class="btn blue" type="submit">Submit Demo Report</button>
+    <div class="form-message" id="reportMessage"></div>
+   </form>
+   <p style="font-size:11px;margin-top:15px;color:var(--muted)">
+    Prototype only: reports are stored in this browser and are not sent to emergency authorities or other users. For urgent help, call emergency services.
+   </p>
+  </div>
+  <div style="max-width:800px;margin:25px auto 0">
+   <h3>Reports saved on this device</h3>
+   <div class="report-list" id="reportList"></div>
+  </div>
+ </div>
+</section>
+
+<section id="volunteer">
+ <div class="container">
+  <div class="section-title">
+   <div class="eyebrow-dark">COMMUNITY SUPPORT</div>
+   <h2>Volunteer Registration</h2>
+   <p>Try the volunteer form in this prototype.</p>
+  </div>
+  <div class="card form-card">
+   <form id="volunteerForm">
+    <div class="form-grid">
+     <div class="field"><label>Name</label><input id="volName" required maxlength="60"></div>
+     <div class="field"><label>Area</label><input id="volArea" required maxlength="100" placeholder="Your district or town"></div>
+     <div class="field">
+      <label>Support Interest</label>
+      <select id="volSkill">
+       <option>Community awareness</option>
+       <option>First-aid trained support</option>
+       <option>Food and supply coordination</option>
+       <option>Translation and communication</option>
+       <option>Other community support</option>
+      </select>
+     </div>
+     <div class="field">
+      <label>Availability</label>
+      <select id="volTime"><option>Weekdays</option><option>Weekends</option><option>As available</option></select>
+     </div>
+    </div>
+    <button class="btn blue" type="submit">Save Demo Registration</button>
+    <div class="form-message" id="volMessage"></div>
+   </form>
+   <p style="font-size:11px;color:var(--muted);margin-top:12px">
+    Demo registration only. No real volunteer organization receives this information.
+   </p>
+  </div>
+ </div>
+</section>
+
+<section class="soft" id="checklist">
+ <div class="container">
+  <div class="section-title">
+   <div class="eyebrow-dark">GET PREPARED</div>
+   <h2>Emergency Preparedness Checklist</h2>
+   <p>Tick the items you have prepared. Your progress is saved on this device.</p>
+  </div>
+  <div class="checklist">
+   <p id="checkProgress" style="font-weight:bold;color:var(--blue)">0 of 7 completed</p>
+   <div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div>
+   <div id="checkItems" style="margin-top:18px"></div>
+   <button class="btn outline" onclick="resetChecklist()" style="margin-top:12px">Reset Checklist</button>
+  </div>
+ </div>
+</section>
+
+<section id="resources">
+ <div class="container">
+  <div class="section-title">
+   <div class="eyebrow-dark">TRUSTED INFORMATION</div>
+   <h2>Official Resources</h2>
+   <p>Visit official services for verified information.</p>
+  </div>
+  <div class="resource-grid">
+   <div class="card resource">
+    <div class="icon">🏛️</div>
+    <h3>Government Rescue Portal</h3>
+    <p>Official Nepal government rescue and relief information portal.</p>
+    <a href="https://rescue.opmcm.gov.np/" target="_blank" rel="noopener">Visit Government Portal →</a>
+   </div>
+   <div class="card resource">
+    <div class="icon">🌦️</div>
+    <h3>Weather Department</h3>
+    <p>Department of Hydrology and Meteorology, Nepal.</p>
+    <a href="https://www.dhm.gov.np/" target="_blank" rel="noopener">Visit DHM →</a>
+   </div>
+   <div class="card resource">
+    <div class="icon">🚨</div>
+    <h3>Emergency Information</h3>
+    <p>Official emergency and rescue contact information.</p>
+    <a href="https://rescue.opmcm.gov.np/" target="_blank" rel="noopener">Find Emergency Help →</a>
+   </div>
+   <div class="card resource">
+    <div class="icon">🗺️</div>
+    <h3>OpenStreetMap</h3>
+    <p>Explore geographic locations and maps.</p>
+    <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Open Map →</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="soft" id="about">
+ <div class="container">
+  <div class="section-title">
+   <div class="eyebrow-dark">OUR MISSION</div>
+   <h2>About AlertSphere</h2>
+   <p>Technology for awareness, preparedness and community safety.</p>
+  </div>
+  <div class="card" style="max-width:800px;margin:auto;text-align:center">
+   <div class="icon">🌐</div>
+   <h3>One Alert Can Make a Difference</h3>
+   <p>
+    AlertSphere is a disaster awareness and emergency support
+    platform concept focused on flood preparedness and community
+    information. It aims to make important safety guidance easier
+    to understand and access.
+   </p>
+   <p>
+    This hackathon prototype demonstrates websi
